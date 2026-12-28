@@ -132,7 +132,7 @@
    "file": "Helicopter_Pack-2.9.0_1.16.5-1.20.1-forge_1.21.1-neoforge.jar"
   }
  ],
- "version": "1.5",
+ "version": "1.6",
  "date": "2026년 12월 28일 밤",
  "install": {
   "file": "Soldier_0_install.zip",
@@ -141,9 +141,9 @@
  },
  "files": [
   {
-   "file": "Soldier_1_army_v1.5.jar",
-   "size": 23395076,
-   "sha": "0b6709ec41e0f738",
+   "file": "Soldier_1_army_v1.6.jar",
+   "size": 23405930,
+   "sha": "653697e20c3782dc",
    "id": "army",
    "was": "simpleenemymod-1.21.1-0.1.6-hotfix.1.jar",
    "title": "군대·경찰·휴대폰 모드",
@@ -196,6 +196,19 @@
   }
  ],
  "log": [
+  {
+   "date": "12월 28일 밤 (버전 1.6)",
+   "items": [
+    [
+     "이번엔 1번 파일만",
+     "Soldier_1_army_v1.6 하나만 바뀌었어요. 방장만 바꿔도 돼요."
+    ],
+    [
+     "친구 명령 블록 막기",
+     "명령 블록은 방장이 직접 쓴 것만 움직여요. 다른 사람이 놓은 것은 멈추고, 방장 채팅에 위치와 지우기 버튼이 떠요."
+    ]
+   ]
+  },
   {
    "date": "12월 28일 밤 (버전 1.5)",
    "items": [
