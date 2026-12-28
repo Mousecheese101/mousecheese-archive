@@ -41,12 +41,17 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
 .how:hover{background:#ffffff1f}
 .say{margin-top:14px;font-size:15.5px;color:#d9efe3;min-height:25px}
 @media(max-width:600px){.hero{min-height:78vh}.sign{padding:22px 20px 24px;border-width:3px}.sign .row>*{width:100%}}
+.lock{margin-top:16px;padding:14px 16px;border-radius:12px;background:#fff;color:#1b1d1f;font-size:17px;line-height:1.5}
+.lock b{display:block;font-size:20px;line-height:1.35;margin-bottom:2px}
+.lock[hidden]{display:none}
+.btn.off{background:#ffffff1c;color:#aeb4b9;cursor:default;box-shadow:none}
 .home{position:absolute;z-index:2;top:16px;inset-inline-start:max(20px,calc(50% - 540px));color:#fff;background:#000000a6;min-height:44px;padding:0 16px;font-size:16px}
 .home:hover{background:#000}
 </style>
 <header class="hero"><a class="btn home" href="../">MouseCheese Archive</a><div class="in board"><div class="sign">
   <h1>Soldier 모드 받기</h1>
   <p class="ver" id="ver">버전을 확인하는 중이에요</p>
+  <p class="lock" id="lock" role="status" hidden></p>
   <div class="row"><button class="go" id="all" disabled>새 파일 받기</button><a class="btn how" href="#first">처음이에요</a></div>
   <p class="say" id="say"></p>
 </div></div></header>
@@ -151,8 +156,15 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
   const had = f => got[f.id] || got[f.was], fresh = f => had(f) !== f.sha;
   const keep = f => { got[f.id] = f.sha; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} };
   const url = f => 'files/' + encodeURIComponent(f.file) + '?v=' + f.sha.slice(0, 8);
+  const off = text => { const b = el('span', 'btn off', text || '잠김'); b.setAttribute('aria-disabled', 'true'); return b; };
   function draw() {
     const rows = $('rows'); rows.textContent = '';
+    const l = data.lock, k = $('lock'); k.hidden = !l; k.textContent = '';
+    if (l) {
+      k.append(el('b', '', l.title), document.createTextNode(l.text)); $('all').disabled = true; $('all').textContent = '지금은 받을 수 없어요';
+      for (const f of data.files) { const r = el('div', 'file'), t = el('div'); t.append(el('b', '', f.title), el('span', '', f.note || '')); r.append(t, el('span', 'mb', ''), el('span', 'tag', ''), off()); rows.append(r); }
+      return;
+    }
     for (const f of data.files) {
       const isNew = fresh(f), r = el('div', 'file' + (isNew ? '' : ' ok')), t = el('div');
       t.append(el('b', '', f.title), el('span', '', f.file + (f.note ? ' · ' + f.note : '')));
@@ -163,6 +175,7 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
     b.disabled = !left.length; b.textContent = left.length ? '새 파일 받기 (' + left.length + '개, ' + mb(sum) + ')' : '모두 최신이에요';
   }
   $('all').onclick = async () => {
+    if (data.lock) return;
     const left = data.files.filter(fresh); $('say').textContent = '브라우저가 “여러 파일 다운로드”를 물으면 허용을 눌러 주세요.';
     for (const f of left) { const a = el('a'); a.href = url(f); a.download = f.file; document.body.append(a); a.click(); a.remove(); keep(f); await new Promise(r => setTimeout(r, 900)); }
     draw(); $('say').textContent = left.length + '개를 받는 중이에요. 다 받으면 mods 폴더에 넣어 주세요.';
@@ -183,10 +196,10 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
   function drawMore() {
     const box = $('others'); box.textContent = '';
     for (const m of data.others || []) {
-      const r = el('div', 'file'), t = el('div'), b = el('button', 'btn', '받기'), by = el('a', '', m.license);
+      const r = el('div', 'file'), t = el('div'), b = data.lock ? off() : el('button', 'btn', '받기'), by = el('a', '', m.license);
       by.href = m.page; by.rel = 'noopener'; by.target = '_blank'; const s = el('span', '', m.note + ' · '); s.append(by);
       t.append(el('b', '', m.title), s);
-      b.onclick = async () => { b.disabled = true; try { await fetchMod(m, x => b.textContent = x); b.textContent = '받았어요'; } catch (e) { b.textContent = '다시 받기'; } b.disabled = false; };
+      if (!data.lock) b.onclick = async () => { b.disabled = true; try { await fetchMod(m, x => b.textContent = x); b.textContent = '받았어요'; } catch (e) { b.textContent = '다시 받기'; } b.disabled = false; };
       m.go = b; r.append(t, el('span', 'mb', mb(m.size)), b); box.append(r);
     }
     for (const m of data.pages || []) {
@@ -194,14 +207,16 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
       t.append(el('b', '', m.title), el('span', '', m.note)); r.append(t, el('span', 'mb', ''), a); box.append(r);
     }
     const sum = (data.others || []).reduce((s, m) => s + m.size, 0); $('allmore').textContent = '한꺼번에 받기 (' + (data.others || []).length + '개, ' + mb(sum) + ')';
+    $('allmore').disabled = !!data.lock; if (data.lock) $('allmore').textContent = '지금은 받을 수 없어요';
   }
-  $('allmore').onclick = async () => { const b = $('allmore'); b.disabled = true; for (const m of data.others) { b.textContent = m.title + ' 받는 중'; await m.go.onclick(); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; b.textContent = '다 받았어요. 다시 받기'; };
+  $('allmore').onclick = async () => { if (data.lock) return; const b = $('allmore'); b.disabled = true; for (const m of data.others) { b.textContent = m.title + ' 받는 중'; await m.go.onclick(); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; b.textContent = '다 받았어요. 다시 받기'; };
   async function load() {
     try {
       const r = await fetch('files.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
-      $('zip').href = url(d.install); const first = !data, changed = data && data.version !== d.version; data = d;
-      $('ver').textContent = '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) { draw(); drawMore(); }
-      if (changed) $('say').textContent = '방금 새 버전이 올라왔어요.';
+      const z = $('zip'), first = !data, changed = data && (data.version !== d.version || JSON.stringify(data.lock) !== JSON.stringify(d.lock)); data = d;
+      if (d.lock) { z.removeAttribute('href'); z.removeAttribute('download'); z.classList.add('off'); z.textContent = '지금은 잠겨 있어요'; } else { z.href = url(d.install); z.setAttribute('download', ''); z.classList.remove('off'); z.textContent = '설치 파일 받기'; }
+      $('ver').textContent = d.lock ? d.lock.ver : '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) { draw(); drawMore(); }
+      if (changed) $('say').textContent = d.lock ? '' : '방금 새 버전이 올라왔어요.';
       const log = $('log'); log.textContent = '';
       for (const u of d.log) { log.append(el('p', 'day', u.date)); const ul = el('ul', 'log'); for (const [h, t] of u.items) { const li = el('li'); li.append(el('b', '', h), el('span', '', t)); ul.append(li); } log.append(ul); }
     } catch (e) { if (!data) { $('ver').textContent = '파일 목록을 못 불러왔어요'; $('say').textContent = '새로고침해 주세요.'; } }

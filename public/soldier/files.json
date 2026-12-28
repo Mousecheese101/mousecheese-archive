@@ -133,64 +133,35 @@
   }
  ],
  "version": "1.7",
- "date": "2026년 12월 28일 밤",
- "install": {
-  "file": "Soldier_0_install.zip",
-  "size": 1569,
-  "sha": "533227b8a9c5eef8"
- },
+ "date": "2026년 12월 28일",
  "files": [
   {
-   "file": "Soldier_1_army_v1.7.jar",
-   "size": 23406807,
-   "sha": "bb17ef9beb351a03",
    "id": "army",
-   "was": "simpleenemymod-1.21.1-0.1.6-hotfix.1.jar",
    "title": "군대·경찰·휴대폰 모드",
    "note": "가장 자주 바뀌어요"
   },
   {
-   "file": "Soldier_2_station_v1.5.jar",
-   "size": 5023472,
-   "sha": "dd328e3ac84d2e06",
    "id": "station",
-   "was": "basestation.jar",
    "title": "기차역·도시·도로 모드",
    "note": ""
   },
   {
-   "file": "Soldier_3_planes_v1.5.jar",
-   "size": 16041771,
-   "sha": "45f9cb3bc6e84619",
    "id": "planes",
-   "was": "Soldier_4_planes.jar",
    "title": "비행기·오토바이 그림",
    "note": ""
   },
   {
-   "file": "Soldier_4_sportscars_v1.5.jar",
-   "size": 18347434,
-   "sha": "5d3dba21a089d5e8",
    "id": "sportscars",
-   "was": "Soldier_5_cars.jar",
    "title": "스포츠카·고급차 그림",
    "note": ""
   },
   {
-   "file": "Soldier_5_cars1_v1.5.jar",
-   "size": 15507913,
-   "sha": "d98f39418abee5a9",
    "id": "cars1",
-   "was": "Soldier_2_cars.jar",
    "title": "자동차 그림 1",
    "note": "거의 안 바뀌어요"
   },
   {
-   "file": "Soldier_6_cars2_v1.5.jar",
-   "size": 15597531,
-   "sha": "a7f4f2a09b55538e",
    "id": "cars2",
-   "was": "Soldier_3_cars.jar",
    "title": "자동차 그림 2",
    "note": "거의 안 바뀌어요"
   }
@@ -351,5 +322,10 @@
     ]
    ]
   }
- ]
+ ],
+ "lock": {
+  "ver": "새 버전을 만드는 중",
+  "title": "패치 전이라 잠겨 있어요",
+  "text": "새 버전을 만드는 중이에요. 다 될 때까지 모드를 받을 수 없어요."
+ }
 }
