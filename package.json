@@ -1,1 +1,1 @@
-{"name": "mp-jaryosil","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
+{"name": "mousecheese-archive","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
