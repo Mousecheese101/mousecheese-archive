@@ -1,1 +1,1 @@
-{"name": "mousecheese-archive","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
+{"name":"mouse-cheese-archive","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
