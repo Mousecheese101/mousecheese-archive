@@ -1,6 +1,6 @@
 # MouseCheese Archive (파일만 보여 주는 사이트라 코드는 없어요)
 # name은 Cloudflare에서 만드는 Worker 이름과 똑같아야 해요.
-name = "mousecheese-archive"
+name = "mouse-cheese-archive"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
