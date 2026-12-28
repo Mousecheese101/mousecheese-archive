@@ -1,1 +1,1 @@
-{"name":"soldier-mod","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
+{"name": "mp-jaryosil","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
