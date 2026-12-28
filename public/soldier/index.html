@@ -73,6 +73,24 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
 </div></section>
 
 <style>
+.more{padding:0 0 60px}
+.more>.in>p{color:var(--soft);margin-top:8px;max-width:760px}
+.more .file{grid-template-columns:minmax(0,1fr) 92px 150px}
+.more .file .btn{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px #ffffff5c;padding:0 14px}
+.more .file .btn:hover{background:var(--white);color:var(--road)}
+.more .all{margin-top:20px;background:var(--white);color:var(--road)}
+.more .all:hover{background:var(--line)}
+.more .all[disabled],.more .file .btn[disabled]{background:#ffffff1c;color:#dfe4e0;box-shadow:none;cursor:default}
+@media(max-width:720px){.more .file{grid-template-columns:minmax(0,1fr) auto}}
+</style>
+<section class="more" id="more"><div class="in">
+  <h2>같이 필요한 모드</h2>
+  <p>CurseForge에 설치 파일을 불러왔으면 이미 다 깔려 있어요. 안 깔렸거나 직접 넣고 싶을 때만 여기서 받아서 mods 폴더에 넣으세요.</p>
+  <button class="all" id="allmore">한꺼번에 받기</button>
+  <div class="files" id="others"></div>
+</div></section>
+
+<style>
 .first{background:var(--line);color:#1c1a10;padding:52px 0 58px}
 .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:n}
 .steps li{border-top:5px solid #1c1a10;padding-top:14px;counter-increment:n}
@@ -148,11 +166,40 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
     for (const f of left) { const a = el('a'); a.href = url(f); a.download = f.file; document.body.append(a); a.click(); a.remove(); keep(f); await new Promise(r => setTimeout(r, 900)); }
     draw(); $('say').textContent = left.length + '개를 받는 중이에요. 다 받으면 mods 폴더에 넣어 주세요.';
   };
+  const save = (blob, name) => { const u = URL.createObjectURL(blob), a = el('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+  // 큰 파일은 나눠 올려 둬서, 다 받은 다음 하나로 붙여서 저장해요
+  async function fetchMod(m, show) {
+    const parts = []; let got = 0;
+    for (const p of m.parts) {
+      const r = await fetch('mods/' + encodeURIComponent(p)); if (!r.ok) throw new Error(p);
+      const rd = r.body.getReader(), bits = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; bits.push(value); got += value.length; show(Math.floor(got / m.size * 100) + '%'); }
+      parts.push(new Blob(bits));
+    }
+    const all = new Blob(parts, { type: 'application/java-archive' }); if (all.size !== m.size) throw new Error('size');
+    save(all, m.file);
+  }
+  function drawMore() {
+    const box = $('others'); box.textContent = '';
+    for (const m of data.others || []) {
+      const r = el('div', 'file'), t = el('div'), b = el('button', 'btn', '받기'), by = el('a', '', m.license);
+      by.href = m.page; by.rel = 'noopener'; by.target = '_blank'; const s = el('span', '', m.note + ' · '); s.append(by);
+      t.append(el('b', '', m.title), s);
+      b.onclick = async () => { b.disabled = true; try { await fetchMod(m, x => b.textContent = x); b.textContent = '받았어요'; } catch (e) { b.textContent = '다시 받기'; } b.disabled = false; };
+      m.go = b; r.append(t, el('span', 'mb', mb(m.size)), b); box.append(r);
+    }
+    for (const m of data.pages || []) {
+      const r = el('div', 'file'), t = el('div'), a = el('a', 'btn', '공식 페이지'); a.href = m.page; a.rel = 'noopener'; a.target = '_blank';
+      t.append(el('b', '', m.title), el('span', '', m.note)); r.append(t, el('span', 'mb', ''), a); box.append(r);
+    }
+    const sum = (data.others || []).reduce((s, m) => s + m.size, 0); $('allmore').textContent = '한꺼번에 받기 (' + (data.others || []).length + '개, ' + mb(sum) + ')';
+  }
+  $('allmore').onclick = async () => { const b = $('allmore'); b.disabled = true; for (const m of data.others) { b.textContent = m.title + ' 받는 중'; await m.go.onclick(); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; b.textContent = '다 받았어요. 다시 받기'; };
   async function load() {
     try {
       const r = await fetch('files.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
       $('zip').href = url(d.install); const first = !data, changed = data && data.version !== d.version; data = d;
-      $('ver').textContent = '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) draw();
+      $('ver').textContent = '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) { draw(); drawMore(); }
       if (changed) $('say').textContent = '방금 새 버전이 올라왔어요.';
       const log = $('log'); log.textContent = '';
       for (const u of d.log) { log.append(el('p', 'day', u.date)); const ul = el('ul', 'log'); for (const [h, t] of u.items) { const li = el('li'); li.append(el('b', '', h), el('span', '', t)); ul.append(li); } log.append(ul); }

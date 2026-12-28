@@ -3,3 +3,5 @@
 /soldier/files/*
   Content-Disposition: attachment
   Cache-Control: public, max-age=0, must-revalidate
+/soldier/mods/*
+  Cache-Control: public, max-age=86400

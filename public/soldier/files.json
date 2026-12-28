@@ -1,4 +1,137 @@
 {
+ "others": [
+  {
+   "file": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+   "title": "Minecraft Transit Railway",
+   "note": "기차",
+   "license": "MIT",
+   "page": "https://modrinth.com/mod/minecraft-transit-railway",
+   "parts": [
+    "MTR-neoforge-4.1.0-beta.2+1.21.1.jar.p0",
+    "MTR-neoforge-4.1.0-beta.2+1.21.1.jar.p1",
+    "MTR-neoforge-4.1.0-beta.2+1.21.1.jar.p2",
+    "MTR-neoforge-4.1.0-beta.2+1.21.1.jar.p3",
+    "MTR-neoforge-4.1.0-beta.2+1.21.1.jar.p4"
+   ],
+   "size": 110673298
+  },
+  {
+   "file": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+   "title": "TaCZ",
+   "note": "총",
+   "license": "코드 GPL-3.0, 그림과 소리 CC BY-NC-ND 4.0",
+   "page": "https://www.curseforge.com/projects/1028108",
+   "parts": [
+    "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar.p0",
+    "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar.p1",
+    "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar.p2"
+   ],
+   "size": 68563537
+  },
+  {
+   "file": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "title": "Superb Warfare",
+   "note": "전투기와 탱크",
+   "license": "GPL-3.0",
+   "page": "https://www.curseforge.com/projects/1218165",
+   "parts": [
+    "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar.p0",
+    "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar.p1"
+   ],
+   "size": 41638430
+  },
+  {
+   "file": "kotlinforforge-neoforge-5.10.0.jar",
+   "title": "Kotlin for Forge (1/4)",
+   "note": "다른 모드가 쓰는 도구",
+   "license": "LGPL",
+   "page": "https://www.curseforge.com/projects/351264",
+   "parts": [
+    "kotlinforforge-neoforge-5.10.0.jar"
+   ],
+   "size": 6548161
+  },
+  {
+   "file": "kfflang-neoforge-5.10.0.jar",
+   "title": "Kotlin for Forge (2/4)",
+   "note": "다른 모드가 쓰는 도구",
+   "license": "LGPL",
+   "page": "https://www.curseforge.com/projects/351264",
+   "parts": [
+    "kfflang-neoforge-5.10.0.jar"
+   ],
+   "size": 22678
+  },
+  {
+   "file": "kfflib-neoforge-5.10.0.jar",
+   "title": "Kotlin for Forge (3/4)",
+   "note": "다른 모드가 쓰는 도구",
+   "license": "LGPL",
+   "page": "https://www.curseforge.com/projects/351264",
+   "parts": [
+    "kfflib-neoforge-5.10.0.jar"
+   ],
+   "size": 39805
+  },
+  {
+   "file": "kffmod-neoforge-5.10.0.jar",
+   "title": "Kotlin for Forge (4/4)",
+   "note": "다른 모드가 쓰는 도구",
+   "license": "LGPL",
+   "page": "https://www.curseforge.com/projects/351264",
+   "parts": [
+    "kffmod-neoforge-5.10.0.jar"
+   ],
+   "size": 69852
+  },
+  {
+   "file": "sodium-neoforge-0.8.15-mc1.21.1.jar",
+   "title": "Sodium",
+   "note": "게임을 부드럽게",
+   "license": "PolyForm Shield 1.0.0",
+   "page": "https://modrinth.com/mod/sodium",
+   "parts": [
+    "sodium-neoforge-0.8.15-mc1.21.1.jar"
+   ],
+   "size": 1298426
+  },
+  {
+   "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+   "title": "Iris",
+   "note": "셰이더",
+   "license": "LGPL-3.0",
+   "page": "https://modrinth.com/mod/iris",
+   "parts": [
+    "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar"
+   ],
+   "size": 2540723
+  },
+  {
+   "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+   "title": "playerAnimator",
+   "note": "사람 움직임",
+   "license": "MIT",
+   "page": "https://www.curseforge.com/projects/658587",
+   "parts": [
+    "player-animation-lib-forge-2.0.4+1.21.1.jar"
+   ],
+   "size": 203149
+  }
+ ],
+ "pages": [
+  {
+   "title": "Immersive Vehicles",
+   "note": "헬기를 움직이는 모드. 제작자가 다시 올리는 걸 막아 둬서 공식 페이지에서 받아요",
+   "page": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator/files/10155461",
+   "file": "Immersive-Vehicles-1.21.1-25.0.0.jar"
+  },
+  {
+   "title": "Hero Aviation Helicopter Pack",
+   "note": "헬기 모양. 이것도 공식 페이지에서 받아요",
+   "page": "https://www.curseforge.com/minecraft/mc-mods/gyro_heros-helicopter-pack-iv-mts/files/8184717",
+   "file": "Helicopter_Pack-2.9.0_1.16.5-1.20.1-forge_1.21.1-neoforge.jar"
+  }
+ ],
  "version": "1.1",
  "date": "12월 28일",
  "install": {
