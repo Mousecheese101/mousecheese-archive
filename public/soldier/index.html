@@ -106,7 +106,7 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
   <h2>처음 설치하는 친구</h2>
   <ol class="steps">
     <li><b>CurseForge 앱 깔기</b><p>마인크래프트 자바 에디션이 있어야 해요. CurseForge 앱을 열고 Minecraft를 골라요.</p><a class="btn" href="https://www.curseforge.com/download/app" rel="noopener">CurseForge 받기</a></li>
-    <li><b>설치 파일 불러오기</b><p>CurseForge에서 Create Custom Profile을 누르고, Import로 이 파일을 골라요. 필요한 모드가 자동으로 깔려요. 압축은 풀지 마세요.</p><a class="btn" id="zip" href="files/Soldier_1_import.zip" download>설치 파일 받기</a></li>
+    <li><b>설치 파일 불러오기</b><p>CurseForge에서 Create Custom Profile을 누르고, Import로 이 파일을 골라요. 필요한 모드가 자동으로 깔려요. 압축은 풀지 마세요.</p><a class="btn" id="zip" href="files/Soldier_0_install.zip" download>설치 파일 받기</a></li>
     <li><b>모드 파일 6개 넣기</b><p>위 목록에서 6개를 모두 받아요. 프로필에서 점 세 개 → Open Folder를 누르고 <b style="display:inline;font-size:inherit">mods</b> 폴더에 전부 넣어요.</p><a class="btn" href="#files">목록으로 가기</a></li>
     <li><b>실행하고 접속하기</b><p>Play를 누른 뒤 멀티플레이 → 서버 추가에 방장이 알려 준 주소를 넣어요. 메모리는 8GB로 맞추는 게 좋아요.</p></li>
   </ol>
@@ -131,8 +131,8 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
     <ol>
       <li>마인크래프트를 완전히 꺼요. 켜져 있으면 파일이 안 바뀌어요.</li>
       <li>위에서 <b>새 파일 받기</b>를 눌러요.</li>
-      <li>받은 jar 파일을 <b>mods</b> 폴더에 넣고 <b>덮어쓰기</b>를 눌러요.</li>
-      <li>파일 이름 끝에 (1)이 붙었으면 지우고, 원래 이름으로 맞춘 다음 넣어요. 같은 모드가 두 개면 게임이 안 켜져요.</li>
+      <li>받은 파일을 <b>mods</b> 폴더에 넣고, <b>번호가 같은 예전 파일</b>은 지워요. 예를 들어 Soldier_1_army_v1.6을 넣었으면 Soldier_1_army_v1.5를 지워요.</li>
+      <li>1번부터 6번까지 <b>여섯 개가 항상 다 있어야 해요.</b> 다른 모드는 지우지 마세요. 예전 파일을 깜빡하고 안 지워도 게임이 숫자가 큰 것을 써요.</li>
     </ol>
     <p style="margin-top:18px;color:var(--soft)">방장과 버전이 다르면 접속이 안 되거나 차, 비행기가 안 보일 수 있어요.</p>
   </div>
@@ -148,8 +148,8 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
   const mb = n => n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + 'KB' : (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + 'MB';
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   let data = null;
-  const fresh = f => got[f.file] !== f.sha;
-  const keep = f => { got[f.file] = f.sha; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} };
+  const had = f => got[f.id] || got[f.was], fresh = f => had(f) !== f.sha;
+  const keep = f => { got[f.id] = f.sha; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} };
   const url = f => 'files/' + encodeURIComponent(f.file) + '?v=' + f.sha.slice(0, 8);
   function draw() {
     const rows = $('rows'); rows.textContent = '';
@@ -157,7 +157,7 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
       const isNew = fresh(f), r = el('div', 'file' + (isNew ? '' : ' ok')), t = el('div');
       t.append(el('b', '', f.title), el('span', '', f.file + (f.note ? ' · ' + f.note : '')));
       const a = el('a', 'btn', isNew ? '받기' : '다시 받기'); a.href = url(f); a.download = f.file; a.onclick = () => { keep(f); setTimeout(draw, 300); };
-      r.append(t, el('span', 'mb', mb(f.size)), el('span', 'tag ' + (isNew ? 'new' : 'ok'), isNew ? (got[f.file] ? '바뀌었어요' : '받아야 해요') : '받았어요'), a); rows.append(r);
+      r.append(t, el('span', 'mb', mb(f.size)), el('span', 'tag ' + (isNew ? 'new' : 'ok'), isNew ? (had(f) ? '바뀌었어요' : '받아야 해요') : '받았어요'), a); rows.append(r);
     }
     const left = data.files.filter(fresh), sum = left.reduce((s, f) => s + f.size, 0), b = $('all');
     b.disabled = !left.length; b.textContent = left.length ? '새 파일 받기 (' + left.length + '개, ' + mb(sum) + ')' : '모두 최신이에요';

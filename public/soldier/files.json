@@ -132,58 +132,87 @@
    "file": "Helicopter_Pack-2.9.0_1.16.5-1.20.1-forge_1.21.1-neoforge.jar"
   }
  ],
- "version": "1.4",
+ "version": "1.5",
  "date": "2026년 12월 28일 밤",
  "install": {
-  "file": "Soldier_1_import.zip",
+  "file": "Soldier_0_install.zip",
   "size": 1569,
   "sha": "533227b8a9c5eef8"
  },
  "files": [
   {
-   "file": "simpleenemymod-1.21.1-0.1.6-hotfix.1.jar",
-   "size": 23020553,
-   "sha": "23521eae6b9322be",
+   "file": "Soldier_1_army_v1.5.jar",
+   "size": 23395076,
+   "sha": "0b6709ec41e0f738",
+   "id": "army",
+   "was": "simpleenemymod-1.21.1-0.1.6-hotfix.1.jar",
    "title": "군대·경찰·휴대폰 모드",
    "note": "가장 자주 바뀌어요"
   },
   {
-   "file": "basestation.jar",
-   "size": 4427470,
-   "sha": "a828cc887a515ae3",
+   "file": "Soldier_2_station_v1.5.jar",
+   "size": 5023472,
+   "sha": "dd328e3ac84d2e06",
+   "id": "station",
+   "was": "basestation.jar",
    "title": "기차역·도시·도로 모드",
    "note": ""
   },
   {
-   "file": "Soldier_4_planes.jar",
-   "size": 16343863,
-   "sha": "d7b584312d7c7d24",
+   "file": "Soldier_3_planes_v1.5.jar",
+   "size": 16041771,
+   "sha": "45f9cb3bc6e84619",
+   "id": "planes",
+   "was": "Soldier_4_planes.jar",
    "title": "비행기·오토바이 그림",
    "note": ""
   },
   {
-   "file": "Soldier_5_cars.jar",
-   "size": 18330132,
-   "sha": "3a24ddfddb42cc68",
+   "file": "Soldier_4_sportscars_v1.5.jar",
+   "size": 18347434,
+   "sha": "5d3dba21a089d5e8",
+   "id": "sportscars",
+   "was": "Soldier_5_cars.jar",
    "title": "스포츠카·고급차 그림",
-   "note": "새로 생긴 파일이에요"
+   "note": ""
   },
   {
-   "file": "Soldier_2_cars.jar",
-   "size": 15468451,
-   "sha": "cb7b7aef2c60d312",
+   "file": "Soldier_5_cars1_v1.5.jar",
+   "size": 15507913,
+   "sha": "d98f39418abee5a9",
+   "id": "cars1",
+   "was": "Soldier_2_cars.jar",
    "title": "자동차 그림 1",
    "note": "거의 안 바뀌어요"
   },
   {
-   "file": "Soldier_3_cars.jar",
-   "size": 15526662,
-   "sha": "43dc1f2911685ad5",
+   "file": "Soldier_6_cars2_v1.5.jar",
+   "size": 15597531,
+   "sha": "a7f4f2a09b55538e",
+   "id": "cars2",
+   "was": "Soldier_3_cars.jar",
    "title": "자동차 그림 2",
    "note": "거의 안 바뀌어요"
   }
  ],
  "log": [
+  {
+   "date": "12월 28일 밤 (버전 1.5)",
+   "items": [
+    [
+     "파일 이름이 바뀌었어요",
+     "이제 Soldier_1부터 Soldier_6까지 번호와 버전이 붙어요. 이번 한 번만 6개를 새로 받고, mods 폴더의 예전 파일(simpleenemymod, basestation, Soldier_2_cars, Soldier_3_cars, Soldier_4_planes, Soldier_5_cars)은 지워 주세요."
+    ],
+    [
+     "차원 다리 마을",
+     "북쪽 바다 위에 커다란 다리 마을이 생겨요. 고속도로 옆 보라색 포탈로 차를 타고 들어가면 바로 가요. 방장이 [여기를 눌러 짓기]를 한 번 눌러야 생겨요."
+    ],
+    [
+     "친구가 탈 때 끊기던 것",
+     "친구가 오토바이나 차를 빠르게 몰 때 자꾸 뒤로 끌려가던 문제를 고쳤어요."
+    ]
+   ]
+  },
   {
    "date": "12월 28일 밤 (버전 1.4)",
    "items": [
