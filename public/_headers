@@ -1,0 +1,5 @@
+/files.json
+  Cache-Control: no-store
+/files/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=0, must-revalidate
