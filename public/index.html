@@ -85,8 +85,8 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
   <h2>처음 설치하는 친구</h2>
   <ol class="steps">
     <li><b>CurseForge 앱 깔기</b><p>마인크래프트 자바 에디션이 있어야 해요. CurseForge 앱을 열고 Minecraft를 골라요.</p><a class="btn" href="https://www.curseforge.com/download/app" rel="noopener">CurseForge 받기</a></li>
-    <li><b>설치 파일 불러오기</b><p>위 목록에서 <b style="display:inline;font-size:inherit">Soldier_1_import.zip</b>을 받아요. CurseForge에서 Create Custom Profile을 누르고 Import로 그 파일을 고르면 필요한 모드가 자동으로 깔려요. 압축은 풀지 마세요.</p></li>
-    <li><b>나머지 jar 파일 넣기</b><p>목록의 jar 파일을 전부 받아요. 프로필에서 점 세 개 → Open Folder를 누르고 <b style="display:inline;font-size:inherit">mods</b> 폴더에 모두 넣어요.</p></li>
+    <li><b>설치 파일 불러오기</b><p>CurseForge에서 Create Custom Profile을 누르고, Import로 이 파일을 골라요. 필요한 모드가 자동으로 깔려요. 압축은 풀지 마세요.</p><a class="btn" id="zip" href="files/Soldier_1_import.zip" download>설치 파일 받기</a></li>
+    <li><b>모드 파일 5개 넣기</b><p>위 목록에서 5개를 모두 받아요. 프로필에서 점 세 개 → Open Folder를 누르고 <b style="display:inline;font-size:inherit">mods</b> 폴더에 전부 넣어요.</p><a class="btn" href="#files">목록으로 가기</a></li>
     <li><b>실행하고 접속하기</b><p>Play를 누른 뒤 멀티플레이 → 서버 추가에 방장이 알려 준 주소를 넣어요. 메모리는 8GB로 맞추는 게 좋아요.</p></li>
   </ol>
 </div></section>
@@ -149,7 +149,7 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
   async function load() {
     try {
       const r = await fetch('files.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
-      const first = !data, changed = data && data.version !== d.version; data = d;
+      $('zip').href = url(d.install); const first = !data, changed = data && data.version !== d.version; data = d;
       $('ver').textContent = '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) draw();
       if (changed) $('say').textContent = '방금 새 버전이 올라왔어요.';
       const log = $('log'); log.textContent = '';
