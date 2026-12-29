@@ -24,7 +24,7 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="shut">
 
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;background:#15181a url(hero.jpg) 50% 45%/cover}
@@ -52,9 +52,45 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
   <h1>Soldier 모드 받기</h1>
   <p class="ver" id="ver">버전을 확인하는 중이에요</p>
   <p class="lock" id="lock" role="status" hidden></p>
-  <div class="row"><button class="go" id="all" disabled>새 파일 받기</button><a class="btn how" href="#first">처음이에요</a></div>
+  <div class="row"><a class="btn go read" href="notes/patch-notes.pdf?v=18f26a2a" target="_blank" rel="noopener">패치 노트 PDF 보기</a><button class="go" id="all" disabled>새 파일 받기</button><a class="btn how" href="#first">처음이에요</a></div>
   <p class="say" id="say"></p>
 </div></div></header>
+
+<style>
+/* 패치 노트: 표지판 바로 아래 놓인 흰 종이 */
+.notes{padding:26px 0 56px}
+.nhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.nhead div{display:flex;flex-wrap:wrap;gap:10px}
+.pdf{background:var(--line);color:#1c1a10}.pdf:hover{background:#ffd53a}
+.save{color:var(--white);box-shadow:inset 0 0 0 2px #ffffff80}.save:hover{background:#ffffff1f}
+.paper{background:#fff;color:#1d232b;border-radius:6px;padding:clamp(22px,5vw,64px);font-size:17px;line-height:1.65}
+.paper h1{font-size:clamp(28px,4.4vw,40px);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.paper h2{font-size:clamp(22px,2.8vw,28px);margin:38px 0 14px;padding-bottom:8px;border-bottom:3px solid #2b4a6f;color:#1f3a5a}
+.paper .new h2{border-bottom-color:#b3392c;color:#8c2318}
+.paper h3{font-size:20px;margin:30px 0 10px;line-height:1.35}
+.paper .sub,.paper figcaption{color:#56616e}
+.paper .box{border:1px solid #d9b45b;background:#fdf7e6;padding:16px 18px;margin:20px 0}
+.paper dl{margin:0}.paper dt{font-weight:700;margin-top:14px}.paper dd{margin:2px 0 0;color:#2c3540}
+.paper p{margin:0 0 12px}.paper ul{margin:0 0 14px;padding-inline-start:22px}.paper li{margin:0 0 6px}
+.paper figure{margin:12px 0 18px}.paper img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;object-position:0 0;border-radius:6px}
+.paper figcaption{font-size:15px;margin-top:6px}
+.paper .g,.paper .g3,.paper .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:12px 0 18px}
+.paper .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paper .g figure,.paper .g3 figure,.paper .row figure{margin:0}
+.paper .tb{overflow-x:auto;margin:10px 0 18px}.paper table{width:100%;border-collapse:collapse;font-size:16px}
+.paper th{background:#e9eff6;text-align:start}.paper th,.paper td{border:1px solid #cbd5e0;padding:8px 12px;vertical-align:top}
+.paper .k td:first-child{font-weight:600;min-width:7em}
+.paper code{font:14.5px ui-monospace,Consolas,monospace;background:#eef1f4;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.older{margin-top:30px;width:100%;background:#1f3a5a;color:#fff;min-height:56px}.older:hover{background:#2b4a6f}
+@media(max-width:640px){.paper{margin:0 -20px;border-radius:0;padding:24px 20px 28px}.paper .g,.paper .g3,.paper .row{grid-template-columns:1fr}.paper img{max-height:480px}.nhead div>*{flex:1 1 130px}}
+.shut .hero{min-height:0;padding-top:92px;background-position:50% 60%}.shut .sign{max-width:none}.shut .sign h1{font-size:clamp(32px,5vw,48px)}.shut .board{padding-bottom:22px}
+.shut #all,.shut .how,.shut .say:empty{display:none}
+.read{display:none}.shut .read{display:inline-flex}
+</style>
+<section class="notes" id="notes"><div class="in">
+  <div class="nhead"><h2>패치 노트</h2><div><a class="btn pdf" href="notes/patch-notes.pdf?v=18f26a2a" target="_blank" rel="noopener">PDF 보기</a><a class="btn save" href="notes/patch-notes.pdf?v=18f26a2a" download="Soldier_patch_notes.pdf">PDF 저장</a></div></div>
+  <div class="paper"><div id="newest"><p>패치 노트를 불러오는 중이에요.</p></div><div id="oldest"></div><button class="older" id="older">지난 패치 노트 이어서 보기</button></div>
+</div></section>
 
 <style>
 .list{padding:44px 0 56px}
@@ -215,12 +251,17 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
       const r = await fetch('files.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
       const z = $('zip'), first = !data, changed = data && (data.version !== d.version || JSON.stringify(data.lock) !== JSON.stringify(d.lock)); data = d;
       if (d.lock) { z.removeAttribute('href'); z.removeAttribute('download'); z.classList.add('off'); z.textContent = '지금은 잠겨 있어요'; } else { z.href = url(d.install); z.setAttribute('download', ''); z.classList.remove('off'); z.textContent = '설치 파일 받기'; }
-      $('ver').textContent = d.lock ? d.lock.ver : '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) { draw(); drawMore(); }
+      $('ver').textContent = d.lock ? d.lock.ver : '버전 ' + d.version + ' · ' + d.date + ' 업데이트'; if (first || changed) { place(d.lock); draw(); drawMore(); }
       if (changed) $('say').textContent = d.lock ? '' : '방금 새 버전이 올라왔어요.';
       const log = $('log'); log.textContent = '';
       for (const u of d.log) { log.append(el('p', 'day', u.date)); const ul = el('ul', 'log'); for (const [h, t] of u.items) { const li = el('li'); li.append(el('b', '', h), el('span', '', t)); ul.append(li); } log.append(ul); }
     } catch (e) { if (!data) { $('ver').textContent = '파일 목록을 못 불러왔어요'; $('say').textContent = '새로고침해 주세요.'; } }
   }
+  // 잠겨 있을 때는 패치 노트가 맨 위, 열려 있을 때는 받을 파일이 먼저예요
+  const place = lock => { document.body.classList.toggle('shut', !!lock); const n = $('notes'); lock ? document.querySelector('header.hero').after(n) : document.querySelector('.again').before(n); };
+  const piece = async (name, box) => { const r = await fetch('notes/' + name + '.html?v=18f26a2a'); if (!r.ok) throw 0; $(box).innerHTML = await r.text(); };
+  piece('new', 'newest').catch(() => { $('newest').textContent = '패치 노트를 못 불러왔어요. 위의 PDF 버튼으로 볼 수 있어요.'; });
+  $('older').onclick = async () => { const b = $('older'); b.disabled = true; try { await piece('old', 'oldest'); b.remove(); } catch (e) { b.disabled = false; b.textContent = '다시 불러오기'; } };
   load(); setInterval(load, 60000);
 }
 </script>
