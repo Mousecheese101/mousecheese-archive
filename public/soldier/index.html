@@ -52,7 +52,7 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
   <h1>Soldier 모드 받기</h1>
   <p class="ver" id="ver">버전을 확인하는 중이에요</p>
   <p class="lock" id="lock" role="status" hidden></p>
-  <div class="row"><a class="btn go read" href="notes/patch-notes.pdf?v=18f26a2a" target="_blank" rel="noopener">패치 노트 PDF 보기</a><button class="go" id="all" disabled>새 파일 받기</button><a class="btn how" href="#first">처음이에요</a></div>
+  <div class="row"><a class="btn go read" href="notes/patch-notes.pdf?v=7e651df7c6" target="_blank" rel="noopener">패치 노트 PDF 보기</a><button class="go" id="all" disabled>새 파일 받기</button><a class="btn how" href="#first">처음이에요</a></div>
   <p class="say" id="say"></p>
 </div></div></header>
 
@@ -88,7 +88,7 @@ button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:
 .read{display:none}.shut .read{display:inline-flex}
 </style>
 <section class="notes" id="notes"><div class="in">
-  <div class="nhead"><h2>패치 노트</h2><div><a class="btn pdf" href="notes/patch-notes.pdf?v=18f26a2a" target="_blank" rel="noopener">PDF 보기</a><a class="btn save" href="notes/patch-notes.pdf?v=18f26a2a" download="Soldier_patch_notes.pdf">PDF 저장</a></div></div>
+  <div class="nhead"><h2>패치 노트</h2><div><a class="btn pdf" href="notes/patch-notes.pdf?v=7e651df7c6" target="_blank" rel="noopener">PDF 보기</a><a class="btn save" href="notes/patch-notes.pdf?v=7e651df7c6" download="Soldier_patch_notes.pdf">PDF 저장</a></div></div>
   <div class="paper"><div id="newest"><p>패치 노트를 불러오는 중이에요.</p></div><div id="oldest"></div><button class="older" id="older">지난 패치 노트 이어서 보기</button></div>
 </div></section>
 
@@ -259,7 +259,7 @@ footer{border-top:2px solid #ffffff22;padding:22px 0 40px;color:var(--soft);font
   }
   // 잠겨 있을 때는 패치 노트가 맨 위, 열려 있을 때는 받을 파일이 먼저예요
   const place = lock => { document.body.classList.toggle('shut', !!lock); const n = $('notes'); lock ? document.querySelector('header.hero').after(n) : document.querySelector('.again').before(n); };
-  const piece = async (name, box) => { const r = await fetch('notes/' + name + '.html?v=18f26a2a'); if (!r.ok) throw 0; $(box).innerHTML = await r.text(); };
+  const piece = async (name, box) => { const r = await fetch('notes/' + name + '.html?v=7e651df7c6'); if (!r.ok) throw 0; $(box).innerHTML = await r.text(); };
   piece('new', 'newest').catch(() => { $('newest').textContent = '패치 노트를 못 불러왔어요. 위의 PDF 버튼으로 볼 수 있어요.'; });
   $('older').onclick = async () => { const b = $('older'); b.disabled = true; try { await piece('old', 'oldest'); b.remove(); } catch (e) { b.disabled = false; b.textContent = '다시 불러오기'; } };
   load(); setInterval(load, 60000);
