@@ -132,41 +132,95 @@
    "file": "Helicopter_Pack-2.9.0_1.16.5-1.20.1-forge_1.21.1-neoforge.jar"
   }
  ],
- "version": "1.14",
- "date": "2026년 12월 30일 오전 10시",
+ "version": "1.15",
+ "date": "2026년 12월 31일 오전",
+ "install": {
+  "file": "Soldier_0_install.zip",
+  "size": 1569,
+  "sha": "533227b8a9c5eef8"
+ },
  "files": [
   {
+   "file": "Soldier_1_army_v1.15.jar",
+   "size": 24426761,
+   "sha": "01efbe78613644ce",
    "id": "army",
+   "was": "simpleenemymod-1.21.1-0.1.6-hotfix.1.jar",
    "title": "군대·경찰·휴대폰 모드",
    "note": "가장 자주 바뀌어요"
   },
   {
+   "file": "Soldier_2_station_v1.13.jar",
+   "size": 5084982,
+   "sha": "f4d27840841d7c80",
    "id": "station",
+   "was": "basestation.jar",
    "title": "기차역·도시·도로 모드",
    "note": ""
   },
   {
+   "file": "Soldier_3_planes_v1.10.jar",
+   "size": 24854544,
+   "sha": "db35383262252980",
    "id": "planes",
+   "was": "Soldier_4_planes.jar",
    "title": "비행기·오토바이 그림",
    "note": ""
   },
   {
+   "file": "Soldier_4_sportscars_v1.10.jar",
+   "size": 22250001,
+   "sha": "944095aea406d9db",
    "id": "sportscars",
+   "was": "Soldier_5_cars.jar",
    "title": "스포츠카·고급차 그림",
    "note": ""
   },
   {
+   "file": "Soldier_5_cars1_v1.5.jar",
+   "size": 15507913,
+   "sha": "d98f39418abee5a9",
    "id": "cars1",
+   "was": "Soldier_2_cars.jar",
    "title": "자동차 그림 1",
    "note": "거의 안 바뀌어요"
   },
   {
+   "file": "Soldier_6_cars2_v1.5.jar",
+   "size": 15597531,
+   "sha": "a7f4f2a09b55538e",
    "id": "cars2",
+   "was": "Soldier_3_cars.jar",
    "title": "자동차 그림 2",
    "note": "거의 안 바뀌어요"
   }
  ],
  "log": [
+  {
+   "date": "12월 31일 (버전 1.15)",
+   "items": [
+    [
+     "파일 한 개가 바뀌어요",
+     "Soldier_1_army를 v1.15로 바꿔요. Soldier_2_station은 v1.13, Soldier_3_planes와 Soldier_4_sportscars는 v1.10이에요. 예전 버전은 지워 주세요."
+    ],
+    [
+     "날고 있을 때는 스페이스바 3번",
+     "조종석에서 스페이스바를 빠르게 3번 누르면 5초를 세고 터져요. 한 번 누르거나 꾹 누르는 건 그대로 기수 올리기예요."
+    ],
+    [
+     "서 있을 때는 스페이스바 꾹",
+     "땅에 멈춰 있을 때는 스페이스바를 1초쯤 꾹 누르면 돼요."
+    ],
+    [
+     "멈추기",
+     "5초 안에 스페이스바를 다시 빠르게 3번 누르면 멈춰요."
+    ],
+    [
+     "백스페이스도 그대로",
+     "백스페이스를 꾹 누르는 방법도 그대로 쓸 수 있어요."
+    ]
+   ]
+  },
   {
    "date": "12월 30일 오전 (버전 1.14)",
    "items": [
@@ -865,10 +919,5 @@
     ]
    ]
   }
- ],
- "lock": {
-  "ver": "버전 1.14 · 검토 중",
-  "title": "배포가 비활성화되어 있어요",
-  "text": "모드는 아직 검토 전이라 배포가 비활성화되어 있어요. 아래 패치 노트만 먼저 볼 수 있어요."
- }
+ ]
 }
